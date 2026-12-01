@@ -1,0 +1,279 @@
+:root {
+    --light: #ffffff;
+    --off: #f5f3ed;
+    --mid: #7f7f7f;
+    --dark: #000000;
+    --line: #c6c2b8;
+}
+
+* { box-sizing: border-box; }
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--off);
+    color: var(--dark);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+main {
+    position: relative;
+    width: 98vmin;
+    height: 98vmin;
+    margin: 1vmin;
+    overflow: hidden;
+    border: 0.1vmin solid var(--line);
+    background: var(--off);
+}
+
+.view {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+}
+
+.view[hidden] { display: none !important; }
+
+.navigation {
+    position: fixed;
+    z-index: 10;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    gap: 3vmin;
+    width: 100%;
+    margin: 0;
+    padding: 1.5vmin;
+    border: 0;
+    background: var(--off);
+}
+
+.navigation input {
+    width: 1.5vmin;
+    height: 1.5vmin;
+    margin: 0;
+    accent-color: var(--dark);
+}
+
+/******************************************************************************/
+
+#title-view {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2vmin;
+    padding: 5vmin;
+}
+
+#title-view h1 {
+    margin: 0;
+    color: var(--dark);
+    font-size: 3vmin;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+#title-view p {
+    margin: 0;
+    color: var(--mid);
+    font-size: 2vmin;
+}
+
+/******************************************************************************/
+
+.view-notes {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 3vmin 5vmin 6vmin;
+    overflow: hidden;
+}
+
+.view-notes h2 {
+    margin: 0 0 1vmin;
+    font-size: 2.5vmin;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.equation {
+    margin: 0;
+    overflow: hidden;
+    font-size: 1.5vmin;
+    line-height: 1.1;
+    text-align: center;
+}
+
+.equation-main {
+    margin-bottom: 2vmin;
+    font-size: 2.1vmin;
+}
+
+.definitions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2vmin;
+    width: 82vmin;
+    margin-bottom: 3vmin;
+}
+
+.definition {
+    width: 26vmin;
+    min-height: 14vmin;
+    padding: 1.5vmin;
+    border: 0.1vmin solid var(--line);
+    text-align: center;
+}
+
+.definition h3 {
+    margin: 0 0 1vmin;
+    font-size: 1.7vmin;
+    font-weight: 600;
+}
+
+.definition .equation { font-size: 1.25vmin; }
+
+.notes-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 25vmin);
+    grid-template-rows: repeat(2, 28vmin);
+    gap: 1.5vmin 2vmin;
+    width: 81vmin;
+    overflow: hidden;
+}
+
+.notes-gallery figure {
+    width: 25vmin;
+    height: 28vmin;
+    margin: 0;
+}
+
+.notes-gallery img {
+    display: block;
+    width: 25vmin;
+    height: 25vmin;
+}
+
+.notes-gallery figcaption {
+    margin-top: 0.5vmin;
+    color: var(--mid);
+    font-size: 1.1vmin;
+    line-height: 1.1;
+    text-align: center;
+}
+
+/******************************************************************************/
+
+.view-results {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2vmin;
+    padding: 5vmin;
+}
+
+.jacobi-section {
+    width: 82vmin;
+    padding: 1.5vmin 2vmin;
+    border: 0.1vmin solid var(--line);
+    text-align: center;
+}
+
+.jacobi-section h3 {
+    margin: 0 0 1vmin;
+    font-size: 1.8vmin;
+    font-weight: 600;
+}
+
+.jacobi-equations {
+    display: flex;
+    justify-content: center;
+    gap: 8vmin;
+}
+
+.jacobi-equations .equation {
+    font-size: 1.8vmin;
+}
+
+.view-results h2 {
+    margin: 0;
+    font-size: 2.5vmin;
+    font-weight: 600;
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 34vmin);
+    gap: 3vmin;
+}
+
+.results-grid figure {
+    width: 34vmin;
+    margin: 0;
+}
+
+.results-grid img {
+    display: block;
+    width: 34vmin;
+    height: 34vmin;
+}
+
+.results-grid figcaption {
+    margin-top: 1vmin;
+    color: var(--mid);
+    font-size: 1.4vmin;
+    text-align: center;
+}
+
+/******************************************************************************/
+
+.view-models {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+}
+
+.view-models select {
+    position: absolute;
+    z-index: 2;
+    top: 2vmin;
+    right: 2vmin;
+    width: 14vmin;
+    padding: 0.8vmin;
+    border: 0.1vmin solid var(--line);
+    border-radius: 0;
+    background: var(--light);
+    color: var(--dark);
+    font: inherit;
+    font-size: 1.5vmin;
+}
+
+.viewer {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+}
+
+.viewer canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}

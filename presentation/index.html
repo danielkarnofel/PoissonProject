@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Poisson CG</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+    ></script>
+  </head>
+  <body>
+
+    <main>
+
+        <section id="title-view" class="view view-title" hidden>
+            <h1 id="title-heading">Poisson Surface Reconstruction using CG</h1>
+            <p>Daniel Karnofel</p>
+        </section>
+
+        <section id="notes-view" class="view view-notes">
+            <h2>3D Poisson Equation</h2>
+            <div class="equation equation-main">
+                \[
+                -\nabla^2 v(x,y,z) = f(x,y,z)
+                \qquad\Longrightarrow\qquad
+                -\nabla^2 \chi = -\nabla \cdot V
+                \]
+            </div>
+
+            <div class="definitions">
+                <article class="definition">
+                    <h3>Laplace Operator</h3>
+                    <div class="equation">
+                        \[
+                        \nabla^2 = \frac{\partial^2}{\partial x^2}
+                        + \frac{\partial^2}{\partial y^2}
+                        + \frac{\partial^2}{\partial z^2}
+                        \]
+                    </div>
+                </article>
+
+                <article class="definition">
+                    <h3>Indicator Function</h3>
+                    <div class="equation">
+                        \[
+                        \chi(\mathbf p)=
+                        \begin{cases}
+                        1 & \mathbf p\text{ inside},\\
+                        0 & \mathbf p\text{ outside}
+                        \end{cases}
+                        \]
+                    </div>
+                </article>
+
+                <article class="definition">
+                    <h3>Splatted Vector Field</h3>
+                    <div class="equation">
+                        \[
+                        V:\Omega\to\mathbb{R}^3,
+                        \qquad
+                        \nabla\chi\approx V
+                        \]
+                    </div>
+                </article>
+            </div>
+
+            <div class="notes-gallery">
+                <figure>
+                    <img src="./assets/sphere_01_reference_sdf.png" />
+                    <figcaption>Reference SDF mesh</figcaption>
+                </figure>
+                <figure>
+                    <img src="./assets/sphere_02_pointcloud.png" />
+                    <figcaption>Oriented point cloud</figcaption>
+                </figure>
+                <figure>
+                    <img src="./assets/sphere_03_normals.png" />
+                    <figcaption>Normal vectors</figcaption>
+                </figure>
+                <figure>
+                    <img src="./assets/sphere_04_splatted_normals.png" />
+                    <figcaption>Splatted normals</figcaption>
+                </figure>
+                <figure>
+                    <img src="./assets/sphere_05_indicator_grid.png" />
+                    <figcaption>Solved indicator grid</figcaption>
+                </figure>
+                <figure>
+                    <img src="./assets/sphere_06_reconstruction.png" />
+                    <figcaption>Reconstructed mesh</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section id="results-view" class="view view-results" hidden>
+            <h2>Numerical Results</h2>
+            <div class="jacobi-section">
+                <h3>Jacobi Preconditioning:</h3>
+                <div class="jacobi-equations">
+                    <div class="equation">\[ M = \operatorname{diag}(A) \]</div>
+                    <div class="equation">\[ M^{-1}Ax = M^{-1}b \]</div>
+                </div>
+            </div>
+            <div class="results-grid">
+                <figure>
+                    <img src="./assets/sphere_cg_convergence.png" alt="Unpreconditioned CG convergence for the sphere" />
+                    <figcaption>CG without preconditioning</figcaption>
+                </figure>
+                <figure>
+                    <img src="./assets/sphere_cg_convergence_jacobi.png" alt="Jacobi-preconditioned CG convergence for the sphere" />
+                    <figcaption>CG with Jacobi preconditioning</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section id="models-view" class="view view-models" hidden>
+            <select id="surface-select">
+                <option value="sphere">Sphere</option>
+                <option value="torus">Torus</option>
+            </select>
+            <div id="viewer" class="viewer"></div>
+        </section>
+        
+        <fieldset class="navigation">
+            <input type="radio" name="view" value="title" checked />
+            <input type="radio" name="view" value="notes"         />
+            <input type="radio" name="view" value="results"       />
+            <input type="radio" name="view" value="models"        />
+        </fieldset>
+
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
